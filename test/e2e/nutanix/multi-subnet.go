@@ -10,6 +10,7 @@ import (
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	ote "github.com/openshift-eng/openshift-tests-extension/pkg/ginkgo"
 	configv1 "github.com/openshift/api/config/v1"
 	machinev1beta1 "github.com/openshift/api/machine/v1beta1"
 	configclient "github.com/openshift/client-go/config/clientset/versioned/typed/config/v1"
@@ -317,33 +318,33 @@ var _ = Describe("[sig-cluster-lifecycle][OCPFeatureGate:NutanixMultiSubnets][pl
 	})
 
 	Context("Basic Multi-Subnet Functionality", func() {
-		It("machines should have multiple Internal Address [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("machines should have multiple Internal Address [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			validateMachineMultipleNetworks(machines)
 		})
 
-		It("nodes should be present in correct subnets per Nutanix failure domain [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("nodes should be present in correct subnets per Nutanix failure domain [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			validateNodeNetworkPlacement(nodes)
 		})
 
-		It("machines should have all specified subnets associated with their failure domain [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("machines should have all specified subnets associated with their failure domain [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			validateMachineSubnetConfiguration(machines, machineNetworks)
 		})
 
-		It("machines should have all unique IPs for all subnets [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("machines should have all unique IPs for all subnets [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			validateUniqueIPAddresses(machines)
 		})
 	})
 
 	Context("Configuration Validation", func() {
-		It("subnet identifiers should be properly formatted [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("subnet identifiers should be properly formatted [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			validateSubnetIdentifierFormats(machines)
 		})
 
-		It("failure domains should have valid subnet configurations [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("failure domains should have valid subnet configurations [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			validateFailureDomainSubnetLimits(machineNetworks)
 		})
 
-		It("should enforce subnet count limits per feature gate specification [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("should enforce subnet count limits per feature gate specification [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			By("verifying subnet count limits are enforced")
 
 			for _, domain := range machineNetworks {
@@ -355,7 +356,7 @@ var _ = Describe("[sig-cluster-lifecycle][OCPFeatureGate:NutanixMultiSubnets][pl
 			}
 		})
 
-		It("should validate subnet uniqueness within failure domains [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("should validate subnet uniqueness within failure domains [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			By("ensuring no duplicate subnets exist within the same failure domain")
 
 			for _, domain := range machineNetworks {
@@ -378,15 +379,15 @@ var _ = Describe("[sig-cluster-lifecycle][OCPFeatureGate:NutanixMultiSubnets][pl
 	})
 
 	Context("Advanced Multi-Subnet Features", func() {
-		It("machine status should be consistent with multi-subnet configuration [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("machine status should be consistent with multi-subnet configuration [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			validateMachineStatusConsistency(machines)
 		})
 
-		It("network connectivity should work across subnets [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("network connectivity should work across subnets [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			validateNetworkConnectivity(nodes)
 		})
 
-		It("should handle mixed identifier types (UUID and Name) correctly [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("should handle mixed identifier types (UUID and Name) correctly [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			By("checking that machines handle mixed subnet identifier types")
 
 			hasUUIDSubnets, hasNameSubnets := analyzeSubnetTypes(machineNetworks)
@@ -395,7 +396,7 @@ var _ = Describe("[sig-cluster-lifecycle][OCPFeatureGate:NutanixMultiSubnets][pl
 			validateSubnetIdentifierFormats(machines)
 		})
 
-		It("should validate machine subnet count matches failure domain requirements [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("should validate machine subnet count matches failure domain requirements [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			By("ensuring machines have the correct number of subnets per failure domain")
 
 			for _, domain := range machineNetworks {
@@ -416,11 +417,11 @@ var _ = Describe("[sig-cluster-lifecycle][OCPFeatureGate:NutanixMultiSubnets][pl
 			}
 		})
 
-		It("should validate node annotations for multi-subnet configuration [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("should validate node annotations for multi-subnet configuration [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			validateNodeAnnotations(nodes, machineNetworks)
 		})
 
-		It("should handle machine lifecycle in multi-subnet environment [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("should handle machine lifecycle in multi-subnet environment [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			By("validating machine lifecycle states are consistent with multi-subnet configuration")
 
 			phaseStats := make(map[string]int)
@@ -453,7 +454,7 @@ var _ = Describe("[sig-cluster-lifecycle][OCPFeatureGate:NutanixMultiSubnets][pl
 	})
 
 	Context("Feature Gate Compliance", func() {
-		It("should only allow multi-subnet when NutanixMultiSubnets feature gate is enabled [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", func() {
+		It("should only allow multi-subnet when NutanixMultiSubnets feature gate is enabled [apigroup:machine.openshift.io][Suite:openshift/conformance/parallel]", ote.Suites("openshift/conformance/parallel/active-01"), func() {
 			By("verifying that multi-subnet configuration is only present when feature gate is enabled")
 
 			hasMultiSubnetConfig := hasMultiSubnetConfiguration(machineNetworks)
@@ -462,7 +463,7 @@ var _ = Describe("[sig-cluster-lifecycle][OCPFeatureGate:NutanixMultiSubnets][pl
 	})
 
 	Context("Scale and Integration Tests", func() {
-		It("new machines should pass multi network tests [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", Label("Serial"), func() {
+		It("new machines should pass multi network tests [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", Label("Serial"), ote.Suites("openshift/conformance/serial/active-01"), func() {
 			machineSets, err := e2eutil.GetMachineSets(cfg)
 			Expect(err).NotTo(HaveOccurred())
 			Expect(len(machineSets.Items)).ShouldNot(Equal(0))
