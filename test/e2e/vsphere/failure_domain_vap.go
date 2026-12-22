@@ -7,6 +7,7 @@ import (
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	ote "github.com/openshift-eng/openshift-tests-extension/pkg/ginkgo"
 	configv1 "github.com/openshift/api/config/v1"
 	machinev1 "github.com/openshift/api/machine/v1"
 	machinev1beta1 "github.com/openshift/api/machine/v1beta1"
@@ -352,7 +353,7 @@ var _ = Describe(
 			}
 		})
 
-		It("should have three VAPs and three bindings deployed by the operator [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", func() {
+		It("should have three VAPs and three bindings deployed by the operator [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", ote.Suites("openshift/conformance/serial/candidate-01"), func() {
 			By("verifying the Machine VAP exists")
 			_, err := c.AdmissionregistrationV1().ValidatingAdmissionPolicies().Get(ctx, mapiwebhooks.VAPMachineFailureDomainName, metav1.GetOptions{})
 			Expect(err).NotTo(HaveOccurred(), "expected ValidatingAdmissionPolicy %q to exist", mapiwebhooks.VAPMachineFailureDomainName)
@@ -378,7 +379,7 @@ var _ = Describe(
 			Expect(err).NotTo(HaveOccurred(), "expected ValidatingAdmissionPolicyBinding %q to exist", mapiwebhooks.VAPMachineSetFailureDomainName)
 		})
 
-		It("should allow removing an unused failure domain from Infrastructure [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", func() {
+		It("should allow removing an unused failure domain from Infrastructure [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", ote.Suites("openshift/conformance/serial/candidate-01"), func() {
 			if len(infra.Spec.PlatformSpec.VSphere.FailureDomains) < 2 {
 				Skip("skipping — need at least two failure domains to remove one while keeping another")
 			}
@@ -423,7 +424,7 @@ var _ = Describe(
 			Expect(err).NotTo(HaveOccurred(), "expected infra restore to succeed")
 		})
 
-		It("should block removing a failure domain referenced by a Machine [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", func() {
+		It("should block removing a failure domain referenced by a Machine [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", ote.Suites("openshift/conformance/serial/candidate-01"), func() {
 			machines, err := mc.Machines(e2eutil.MachineAPINamespace).List(ctx, metav1.ListOptions{})
 			Expect(err).NotTo(HaveOccurred())
 
@@ -463,7 +464,7 @@ var _ = Describe(
 			), "expected error to mention 'Machine', 'MachineSet', or 'ControlPlaneMachineSet' as the blocking resource")
 		})
 
-		It("should block removing a failure domain referenced by a MachineSet [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", func() {
+		It("should block removing a failure domain referenced by a MachineSet [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", ote.Suites("openshift/conformance/serial/candidate-01"), func() {
 			machineSets, err := e2eutil.GetMachineSets(cfg)
 			Expect(err).NotTo(HaveOccurred())
 			if len(machineSets.Items) == 0 {
@@ -532,7 +533,7 @@ var _ = Describe(
 			), "expected error to mention 'MachineSet', 'Machine', or 'ControlPlaneMachineSet' as the blocking resource")
 		})
 
-		It("should block removing a failure domain referenced by a ControlPlaneMachineSet [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", func() {
+		It("should block removing a failure domain referenced by a ControlPlaneMachineSet [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", ote.Suites("openshift/conformance/serial/candidate-01"), func() {
 			By("fetching the ControlPlaneMachineSet")
 			cpms, err := mcv1.ControlPlaneMachineSets(e2eutil.MachineAPINamespace).Get(ctx, "cluster", metav1.GetOptions{})
 			if apierrors.IsNotFound(err) {
@@ -564,7 +565,7 @@ var _ = Describe(
 			}
 		})
 
-		It("should allow removing a failure domain after the referencing MachineSet is deleted [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", func() {
+		It("should allow removing a failure domain after the referencing MachineSet is deleted [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", ote.Suites("openshift/conformance/serial/candidate-01"), func() {
 			machineSets, err := e2eutil.GetMachineSets(cfg)
 			Expect(err).NotTo(HaveOccurred())
 			if len(machineSets.Items) == 0 {
@@ -657,7 +658,7 @@ var _ = Describe(
 			Expect(err).NotTo(HaveOccurred(), "expected infra update to succeed after MachineSet referencing FD %q was deleted", fd.Name)
 		})
 
-		It("should allow an unrelated Infrastructure update when a MachineSet's region/zone labels match no failure domain [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", func() {
+		It("should allow an unrelated Infrastructure update when a MachineSet's region/zone labels match no failure domain [apigroup:machine.openshift.io][Suite:openshift/conformance/serial]", ote.Suites("openshift/conformance/serial/candidate-01"), func() {
 			// Regression test for SPLAT-2826: a MachineSet whose region/zone labels never matched
 			// any failure domain — in the OLD spec or the NEW spec — must not block ANY
 			// Infrastructure update, including a no-op re-apply of the unchanged spec.
