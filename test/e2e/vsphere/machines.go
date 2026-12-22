@@ -8,6 +8,7 @@ import (
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	ote "github.com/openshift-eng/openshift-tests-extension/pkg/ginkgo"
 	"github.com/openshift/api/machine/v1beta1"
 	machinesetclient "github.com/openshift/client-go/machine/clientset/versioned/typed/machine/v1beta1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
@@ -455,7 +456,7 @@ var _ = Describe("[sig-cluster-lifecycle][platform:vsphere][Suite:openshift/conf
 		Expect(err).NotTo(HaveOccurred())
 	})
 
-	It("provisions multiple MachineSets with bounded concurrency [apigroup:machine.openshift.io][Serial]", func() {
+	It("provisions multiple MachineSets with bounded concurrency [apigroup:machine.openshift.io][Serial]", ote.Suites("openshift/conformance/serial/stable-01"), func() {
 		By("checking for the openshift machine api operator")
 		util.SkipUnlessMachineAPIOperator(dc, c.CoreV1().Namespaces())
 
@@ -514,7 +515,7 @@ var _ = Describe("[sig-cluster-lifecycle][platform:vsphere][Suite:openshift/conf
 		Expect(waitForNodeCount(ctx, c, initialNodeCount)).To(Succeed())
 	})
 
-	It("scales and deletes a MachineSet through its lifecycle [apigroup:machine.openshift.io][Serial]", func() {
+	It("scales and deletes a MachineSet through its lifecycle [apigroup:machine.openshift.io][Serial]", ote.Suites("openshift/conformance/serial/stable-01"), func() {
 		By("checking for the openshift machine api operator")
 		util.SkipUnlessMachineAPIOperator(dc, c.CoreV1().Namespaces())
 
